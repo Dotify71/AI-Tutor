@@ -2,6 +2,9 @@
 
 A local, free-tier RAG-based AI Tutor built with Python, FastAPI, PyMuPDF, NumPy, and Ollama (`llama3.2:3b` for answers, `nomic-embed-text` for embeddings).
 
+## Demo Video
+- [Watch Demo Video on Google Drive](https://drive.google.com/file/d/1b0U4OZm2CkwyebwSRD8PjCYFLPc-MsfB/view?usp=sharing)
+
 ## 1. Overview & Run Steps
 ### Prerequisites
 - Python 3.10+
