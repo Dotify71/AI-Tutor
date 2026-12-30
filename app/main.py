@@ -106,3 +106,8 @@ def list_images(topic_id: str):
     if t is None:
         raise HTTPException(404, "Unknown topicId")
     return [{**i, "url": f"/static/images/{i['filename']}"} for i in IMAGES]
+
+
+from .api.routes import router as drive_router  # noqa: E402
+
+app.include_router(drive_router)

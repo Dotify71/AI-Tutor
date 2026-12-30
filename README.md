@@ -2,8 +2,9 @@
 
 A local, free-tier RAG-based AI Tutor built with Python, FastAPI, PyMuPDF, NumPy, and Ollama (`llama3.2:3b` for answers, `nomic-embed-text` for embeddings).
 
-## Demo Video
-- [Watch Demo Video on Google Drive](https://drive.google.com/file/d/1b0U4OZm2CkwyebwSRD8PjCYFLPc-MsfB/view?usp=sharing)
+## Demo Videos
+- [Assignment 2: Google Drive RAG Demo Video on Google Drive](https://drive.google.com/file/d/1hszf9mVD63Ng5H8eMLjJnYOtwzaA4Cqp/view?usp=sharing)
+- [Assignment 1: AI Tutor Demo Video on Google Drive](https://drive.google.com/file/d/1b0U4OZm2CkwyebwSRD8PjCYFLPc-MsfB/view?usp=sharing)
 
 ## 1. Overview & Run Steps
 ### Prerequisites
@@ -74,3 +75,21 @@ python -m scripts.eval path/to/Sound.pdf
 ## 7. Known Limitations
 - No OCR for scanned/image-only PDFs.
 - No multi-turn conversation memory (follow-up pronouns like "explain it again" are not rewritten).
+
+## 8. Google Drive RAG Pipeline (Assignment 2 Extension)
+### Architecture
+- `app/connectors/gdrive.py` - Google Drive connector (Service Account via `GOOGLE_SERVICE_ACCOUNT_FILE`) for PDF, DOCX, TXT, and Google Docs, plus `local_dir` support for offline testing.
+- `app/processing/documents.py` - Multi-format text extraction (`.pdf`, `.docx`, `.txt` with `utf-8`/`latin-1`/`cp1252` fallback), graceful edge-case handling (corrupt/locked/empty/scanned PDFs, unsupported files), normalization, chunking, and metadata (`doc_id`, `file_name`, `source="gdrive"`).
+- `app/embedding/embedder.py` - Batch embedding generation via Ollama (`nomic-embed-text`).
+- `app/search/vector_store.py` - FAISS vector store (with NumPy fallback) supporting incremental `doc_id` updates and top-k cosine similarity search.
+- `app/api/routes.py` - FastAPI endpoints:
+  - `POST /sync-drive`: Syncs and indexes files from Google Drive (`{"folder_id": "..."}`) or a local directory (`{"local_dir": "..."}`).
+  - `POST /ask`: Takes `{"query": "...", "top_k": 4}`, retrieves relevant chunks, generates a grounded answer via `llama3.2:3b`, and returns `{"answer": "...", "sources": [...]}`.
+
+### Sample Queries & Outputs
+- `POST /sync-drive` with `{"local_dir": "/tmp/nimbus_sample_data/drive_upload"}`:
+  - Syncs 11 valid documents (51 chunks) and logs warnings for 5 edge-case files (`Board_Minutes_Locked.pdf`, `Corrupt_Report.pdf`, `Empty_Notes.txt`, `Office_Photo.png`, `Vendor_Agreement_Scanned.pdf`) without crashing.
+- `POST /ask` with `{"query": "What is our refund policy?", "top_k": 4}`:
+  - Returns an answer summarizing the refund window across `Refund_Policy.pdf`, `Refund_Policy_2024.pdf`, `Supplier_Email.txt`, and `Compliance_Policy.docx`.
+- `POST /ask` with `{"query": "What are our company policies on compliance?", "top_k": 4}`:
+  - Returns an answer citing gift disclosure, data retention, and anti-retaliation rules from `Compliance_Policy.docx` and `Employee_Handbook.pdf`.
