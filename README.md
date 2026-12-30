@@ -3,8 +3,8 @@
 A local, free-tier RAG-based AI Tutor built with Python, FastAPI, PyMuPDF, NumPy, and Ollama (`llama3.2:3b` for answers, `nomic-embed-text` for embeddings).
 
 ## Demo Videos
-- [Assignment 2: Google Drive RAG Demo Video on Google Drive](https://drive.google.com/file/d/1hszf9mVD63Ng5H8eMLjJnYOtwzaA4Cqp/view?usp=sharing)
 - [Assignment 1: AI Tutor Demo Video on Google Drive](https://drive.google.com/file/d/1b0U4OZm2CkwyebwSRD8PjCYFLPc-MsfB/view?usp=sharing)
+- [Assignment 2: Google Drive RAG Demo Video on Google Drive](https://drive.google.com/file/d/1hszf9mVD63Ng5H8eMLjJnYOtwzaA4Cqp/view?usp=sharing)
 
 ## 1. Overview & Run Steps
 ### Prerequisites
